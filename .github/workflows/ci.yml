@@ -20,6 +20,14 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+    - name: Verificar formatação com Black
+      run: |
+        black --check .
+
+    - name: Verificar estilo com Flake8
+      run: |
+        flake8 .
+
     - name: Rodar testes
       run: |
         pytest
